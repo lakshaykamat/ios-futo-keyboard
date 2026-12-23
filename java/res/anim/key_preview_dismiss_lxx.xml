@@ -21,12 +21,14 @@
 <set xmlns:android="http://schemas.android.com/apk/res/android">
     <objectAnimator
         android:propertyName="scaleX"
-        android:duration="53"
+        android:duration="90"
+        android:interpolator="@android:interpolator/accelerate_cubic"
         android:valueFrom="1.00"
         android:valueTo="1.00" />
     <objectAnimator
         android:propertyName="scaleY"
-        android:duration="53"
+        android:duration="90"
+        android:interpolator="@android:interpolator/accelerate_cubic"
         android:valueFrom="1.00"
         android:valueTo="0.94" />
 </set>

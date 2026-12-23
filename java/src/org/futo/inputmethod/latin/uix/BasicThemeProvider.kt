@@ -353,8 +353,7 @@ class BasicThemeProvider(val context: Context, val colorScheme: KeyboardColorSch
         val onKeyColorHalf = Color(onKeyColor).copy(alpha = 0.5f).toArgb()
         val onKeyColorThird = Color(onKeyColor).copy(alpha = 0.33f).toArgb()
 
-        val enterKeyBackground = if(expertMode) { functionalKeyColor } else { primary }
-        val enterKeyForeground = if(expertMode) { onBackgroundThird } else { onPrimary }
+        val enterKeyForeground = onKeyColor
 
         colors[R.styleable.Keyboard_Key_keyTextColor] = onKeyColor
         colors[R.styleable.Keyboard_Key_keyTextInactivatedColor] = onKeyColorHalf
@@ -421,34 +420,16 @@ class BasicThemeProvider(val context: Context, val colorScheme: KeyboardColorSch
         keyboardBackground = coloredRectangle(0x00000000)
 
         val roundness = advanced.keyRoundness
-        val keyCornerRadius = 9.dp * roundness
-
-        val spaceCornerRadius = if(keyBorders) {
-            keyCornerRadius
-        } else {
-            48.dp * roundness
-        }
-
-        val actionKeyRadius = 128.dp * roundness
+        val keyCornerRadius = 6.dp * roundness
+        val spaceCornerRadius = keyCornerRadius
 
         keyStyles = mapOf(
-            KeyVisualStyle.Action to if(expertMode) {
-                VisualStyleDescriptor(
-                    backgroundDrawable = coloredRoundedRectangle(colorScheme.outline.copy(alpha = 0.1f).toArgb(), dp(actionKeyRadius)),
-                    foregroundColor    = colorScheme.onSurface.copy(alpha = 0.6f).toArgb(),
-
-                    backgroundDrawablePressed = coloredRoundedRectangle(colorScheme.outline.copy(alpha = 0.6f).toArgb(), dp(actionKeyRadius)),
-                    foregroundColorPressed    = colorScheme.onSurface.toArgb()
-                )
-            } else {
-                VisualStyleDescriptor(
-                    backgroundDrawable = coloredRoundedRectangle(colorScheme.primary.toArgb(), dp(actionKeyRadius)),
-                    foregroundColor    = colorScheme.onPrimary.toArgb(),
-
-                    backgroundDrawablePressed = coloredRoundedRectangle(colorScheme.secondaryContainer.toArgb(), dp(actionKeyRadius)),
-                    foregroundColorPressed    = colorScheme.onSecondaryContainer.toArgb()
-                )
-            },
+            KeyVisualStyle.Action to VisualStyleDescriptor(
+                backgroundDrawable = coloredRoundedRectangle(colorScheme.keyboardContainerVariant.toArgb(), dp(keyCornerRadius)),
+                foregroundColor = onKeyColor,
+                backgroundDrawablePressed = coloredRoundedRectangle(highlight, dp(keyCornerRadius)),
+                foregroundColorPressed = highlightForeground
+            ),
 
             KeyVisualStyle.Normal to if(keyBorders) {
                 makeVisualStyle(

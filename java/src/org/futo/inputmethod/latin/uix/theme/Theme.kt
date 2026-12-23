@@ -94,6 +94,7 @@ fun UixThemeWrapper(colorScheme: KeyboardColorScheme, content: @Composable () ->
     ) {
         MaterialTheme(
             colorScheme = colorScheme.base,
+            shapes = KeyboardDesignTokens.shapes,
             content = content,
         )
     }

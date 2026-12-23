@@ -92,7 +92,7 @@ val TemplateDeleteKey = DeleteKey()
 @SerialName("symbols")
 data class SymbolsKey(val attributes: KeyAttributes = KeyAttributes()) : TemplatedKey {
     override val templateKey: Key = BaseKey(
-        spec = "!text/keylabel_to_symbol|!code/key_switch_alpha_symbol",
+        spec = "123|!code/key_switch_alpha_symbol",
         attributes = attributes + FunctionalAttributes
     )
 }

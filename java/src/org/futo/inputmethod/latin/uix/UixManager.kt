@@ -698,50 +698,30 @@ class UixManager(private val latinIME: LatinIME) {
         needToUseExpandableSuggestionUi: Boolean
     ) {
         val view = LocalView.current
-
         val actionBarShown = useDataStore(ActionBarDisplayedSetting)
 
         Column {
-            // Don't show suggested words when it's not meant to be shown
-            val suggestedWordsOrNull = if(shouldShowSuggestionStrip.value) {
-                suggestedWords.value
-            } else {
-                null
-            }
+            val suggestedWordsOrNull = if (shouldShowSuggestionStrip.value) suggestedWords.value else null
+            val inlineSuggestions = if (!inlineStuffHiddenByTyping.value) inlineSuggestions.value else emptyList()
 
-            val inlineSuggestions = run {
-                if(!inlineStuffHiddenByTyping.value) inlineSuggestions.value else emptyList()
-            }
-
-            if(actionBarShown.value || inlineSuggestions.isNotEmpty()) {
+            if (actionBarShown.value || inlineSuggestions.isNotEmpty()) {
                 ActionBar(
                     suggestedWordsOrNull,
                     suggestionStripListener,
                     inlineSuggestions = inlineSuggestions,
                     onActionActivated = {
-                        keyboardManagerForAction.performHapticAndAudioFeedback(
-                            Constants.CODE_TAB,
-                            view
-                        )
+                        keyboardManagerForAction.performHapticAndAudioFeedback(Constants.CODE_TAB, view)
                         onActionActivated(it)
                     },
                     onActionAltActivated = {
-                        if (it.altPressImpl != null) {
-                            keyboardManagerForAction.performHapticAndAudioFeedback(
-                                Constants.CODE_TAB,
-                                view
-                            )
-                        }
+                        if (it.altPressImpl != null) keyboardManagerForAction.performHapticAndAudioFeedback(Constants.CODE_TAB, view)
                         onActionAltActivated(it)
                     },
                     importantNotice = currentNotice.value,
                     keyboardManagerForAction = keyboardManagerForAction,
                     isActionsExpanded = isActionsExpanded.value,
                     toggleActionsExpanded = { toggleActionsExpanded() },
-                    quickClipState = run {
-                        if(!inlineStuffHiddenByTyping.value) quickClipState.value.filterIfDismissed()
-                            else null
-                    },
+                    quickClipState = if (!inlineStuffHiddenByTyping.value) quickClipState.value.filterIfDismissed() else null,
                     onQuickClipDismiss = { quickClipState.value = null },
                     needToUseExpandableSuggestionUi = needToUseExpandableSuggestionUi,
                     loading = latinIME.imeManager.isImeLoading()

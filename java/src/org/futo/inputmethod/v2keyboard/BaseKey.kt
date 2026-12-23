@@ -52,6 +52,9 @@ enum class KeyWidth {
      */
     FunctionalKey,
 
+    /** Twice the computed functional key width. */
+    DoubleFunctionalKey,
+
     /**
      * Grow width. Takes up all remaining space divided evenly among all grow keys in the row.
      * Mainly used for spacebar.

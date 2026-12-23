@@ -87,7 +87,7 @@ data class KeyboardLayoutSetV2Params(
     val useLocalNumbers: Boolean,
     val arrowRow: Boolean,
     val alternativePeriodKey: Boolean,
-    val gap: Float = 4.0f,
+    val gap: Float = 6.0f,
     val bottomActionKey: Int?,
     val longPressKeySettings: LongPressKeySettings? = null
 )

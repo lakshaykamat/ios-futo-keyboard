@@ -21,42 +21,42 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Color resources for LXX_Light theme.
          15%:0x26 70%:0xB3 75%:0xC0 80%:0xCC 85%:0xD9 90%:0xE6 -->
-    <color name="key_text_color_lxx_light">#37474F</color>
-    <color name="key_functional_text_color_lxx_light">#CC37474F</color>
-    <color name="key_text_inactive_color_lxx_light">#B337474F</color>
-    <color name="key_hint_letter_color_lxx_light">#B337474F</color>
-    <color name="language_on_spacebar_text_color_lxx_light">#B337474F</color>
-    <color name="highlight_color_lxx_light">#4DB6AC</color>
-    <color name="auto_correct_color_lxx_light">#37474F</color>
-    <color name="typed_word_color_lxx_light">#D937474F</color>
-    <color name="suggested_word_color_lxx_light">#B337474F</color>
-    <color name="gesture_trail_color_lxx_light">#4DB6AC</color>
-    <color name="sliding_key_input_preview_color_lxx_light">#B34DB6AC</color>
-    <color name="key_background_lxx_light">#ECEFF1</color>
-    <color name="keyboard_separator_lxx_light">#f6f7f8</color>
-    <color name="key_background_pressed_lxx_light">#2637474F</color>
-    <color name="suggested_word_background_selected_lxx_light">#2637474F</color>
-    <color name="gesture_floating_preview_color_lxx_light">#E6ECEFF1</color>
-    <color name="emoji_tab_page_indicator_background_lxx_light">#E4E7E9</color>
+    <color name="key_text_color_lxx_light">#FF24262B</color>
+    <color name="key_functional_text_color_lxx_light">#FF555A63</color>
+    <color name="key_text_inactive_color_lxx_light">#99555A63</color>
+    <color name="key_hint_letter_color_lxx_light">#99555A63</color>
+    <color name="language_on_spacebar_text_color_lxx_light">#99555A63</color>
+    <color name="highlight_color_lxx_light">#FF536A7E</color>
+    <color name="auto_correct_color_lxx_light">#FF24262B</color>
+    <color name="typed_word_color_lxx_light">#E624262B</color>
+    <color name="suggested_word_color_lxx_light">#99555A63</color>
+    <color name="gesture_trail_color_lxx_light">#FF71879A</color>
+    <color name="sliding_key_input_preview_color_lxx_light">#5571879A</color>
+    <color name="key_background_lxx_light">#FFFFFFFF</color>
+    <color name="keyboard_separator_lxx_light">#FFE9EAED</color>
+    <color name="key_background_pressed_lxx_light">#FFD7D9DD</color>
+    <color name="suggested_word_background_selected_lxx_light">#FFD7D9DD</color>
+    <color name="gesture_floating_preview_color_lxx_light">#FFF1F2F4</color>
+    <color name="emoji_tab_page_indicator_background_lxx_light">#FFDDE0E4</color>
     <!-- Color resources for LXX_Dark theme.
          10%:0x19 50%:0x80 70%:0xB3 75%:0xC0 80%:0xCC 85%:0xD9 90%:0xE6  -->
-    <color name="key_text_color_lxx_dark">#CCFFFFFF</color>
-    <color name="key_functional_text_color_lxx_dark">#CCFFFFFF</color>
-    <color name="key_text_inactive_color_lxx_dark">#80FFFFFF</color>
-    <color name="key_hint_letter_color_lxx_dark">#80FFFFFF</color>
-    <color name="language_on_spacebar_text_color_lxx_dark">#B3FFFFFF</color>
-    <color name="highlight_color_lxx_dark">#80CBC4</color>
-    <color name="auto_correct_color_lxx_dark">#FFFFFF</color>
-    <color name="typed_word_color_lxx_dark">#D9FFFFFF</color>
-    <color name="suggested_word_color_lxx_dark">#B3FFFFFF</color>
-    <color name="gesture_trail_color_lxx_dark">#80CBC4</color>
-    <color name="sliding_key_input_preview_color_lxx_dark">#B380CBC4</color>
-    <color name="key_background_lxx_dark">#263238</color>
-    <color name="keyboard_separator_lxx_dark">#3c474c</color>
-    <color name="key_background_pressed_lxx_dark">#19FFFFFF</color>
-    <color name="suggested_word_background_selected_lxx_dark">#19FFFFFF</color>
-    <color name="gesture_floating_preview_color_lxx_dark">#E621272B</color>
-    <color name="emoji_tab_page_indicator_background_lxx_dark">#21272B</color>
+    <color name="key_text_color_lxx_dark">#FFF0F0F4</color>
+    <color name="key_functional_text_color_lxx_dark">#FFB9BBC2</color>
+    <color name="key_text_inactive_color_lxx_dark">#99B9BBC2</color>
+    <color name="key_hint_letter_color_lxx_dark">#99B9BBC2</color>
+    <color name="language_on_spacebar_text_color_lxx_dark">#99B9BBC2</color>
+    <color name="highlight_color_lxx_dark">#FFC5D2FF</color>
+    <color name="auto_correct_color_lxx_dark">#FFF0F0F4</color>
+    <color name="typed_word_color_lxx_dark">#E6F0F0F4</color>
+    <color name="suggested_word_color_lxx_dark">#99B9BBC2</color>
+    <color name="gesture_trail_color_lxx_dark">#FFC5D2FF</color>
+    <color name="sliding_key_input_preview_color_lxx_dark">#55C5D2FF</color>
+    <color name="key_background_lxx_dark">#FF4A4A4C</color>
+    <color name="keyboard_separator_lxx_dark">#FF000000</color>
+    <color name="key_background_pressed_lxx_dark">#FF626266</color>
+    <color name="suggested_word_background_selected_lxx_dark">#FF626266</color>
+    <color name="gesture_floating_preview_color_lxx_dark">#FF22242A</color>
+    <color name="emoji_tab_page_indicator_background_lxx_dark">#FF34363D</color>
     <!-- Color resources for setup wizard and tutorial -->
     <color name="setup_background">#FFEBEBEB</color>
     <color name="setup_text_dark">#FF707070</color>
@@ -67,6 +67,6 @@
     <color name="notification_accent_color">#FF607D8B</color>
 
 
-    <color name="key_feedback_color_lxx_dark">#3d484d</color>
-    <color name="key_feedback_color_lxx_light">#d1d6d9</color>
+    <color name="key_feedback_color_lxx_dark">#FF34363D</color>
+    <color name="key_feedback_color_lxx_light">#FFFFFFFF</color>
 </resources>

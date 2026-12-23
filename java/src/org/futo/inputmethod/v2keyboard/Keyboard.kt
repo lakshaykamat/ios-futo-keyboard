@@ -133,12 +133,13 @@ val DefaultNumberRowClassic = Row(
 val DefaultBottomRow = Row(
     bottom = listOf(
         TemplateSymbolsKey,
-        ContextualKey(fallbackKey = BaseKey(",")),
-        TemplateActionKey,
+        BaseKey(
+            spec = "!icon/emoji_normal_key|!code/action_emoji",
+            attributes = FunctionalAttributes
+        ),
         TemplateSpaceKey,
         TemplateOptionalZWNJKey,
-        TemplatePeriodKey,
-        TemplateEnterKey
+        EnterKey(attributes = KeyAttributes(width = KeyWidth.DoubleFunctionalKey))
     )
 )
 

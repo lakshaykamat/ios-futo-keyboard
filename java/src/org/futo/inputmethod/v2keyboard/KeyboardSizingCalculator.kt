@@ -581,7 +581,7 @@ class KeyboardSizingCalculator(val context: Context, val uixManager: UixManager)
 
         val minDp = Math.min(widthDp, heightDp)
 
-        return (minDp / 100.0f).coerceIn(3.0f, 6.0f)
+        return (minDp / 62.5f).coerceIn(5.0f, 8.0f)
     }
 
     fun calculateSuggestionBarHeightDp(): Float {

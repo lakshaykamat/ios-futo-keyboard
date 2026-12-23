@@ -220,6 +220,7 @@ data class LayoutEngine(
                     } else when(it.key) {
                         KeyWidth.Regular -> 0.0
                         KeyWidth.FunctionalKey -> functionalWidth.toDouble() * it.value
+                        KeyWidth.DoubleFunctionalKey -> functionalWidth.toDouble() * 2.0 * it.value
                         KeyWidth.Grow -> Double.NaN // TODO: Not sure what to do if a Grow is in the same row
                         else -> (rowWidths[it.key]?.toDouble() ?: 0.0) * it.value
                     }
@@ -266,10 +267,12 @@ data class LayoutEngine(
                 0.0f
             }
         )
-
+        rowWidths.putIfAbsent(KeyWidth.DoubleFunctionalKey, rowWidths[KeyWidth.FunctionalKey]!! * 2.0f)
         availableSpace -= rowWidths[KeyWidth.FunctionalKey]!! * counts[KeyWidth.FunctionalKey]!!.toFloat()
         //assert(availableSpace >= 0)
         counts.remove(KeyWidth.FunctionalKey)
+        availableSpace -= rowWidths[KeyWidth.DoubleFunctionalKey]!! * counts[KeyWidth.DoubleFunctionalKey]!!.toFloat()
+        counts.remove(KeyWidth.DoubleFunctionalKey)
 
         // Subtract remaining custom keys
         counts.forEach {
@@ -635,10 +638,8 @@ data class LayoutEngine(
             // If we have an explicit hint, use the specified hint
             hasExplicitHint -> data.hint
 
-            // If we have no explicit hint, and show hints setting is disabled,
-            // then either show a number or nothing
-            !showAllHintsSetting -> //&& params.mId.mElement.kind.isAlphabet ->
-                data.moreKeys.mapNotNull { it.mLabel }.firstOrNull { validNumbersForHint.contains(it) && it != data.label } ?: ""
+            // With hints disabled, don't show the automatic number shortcuts either.
+            !showAllHintsSetting -> ""
 
             // In the situation that this is a number, only show a hint if it's not a tiny little
             // superscript or subscript

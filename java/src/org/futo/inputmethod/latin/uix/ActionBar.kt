@@ -376,7 +376,7 @@ fun RowScope.SuggestionItem(words: SuggestedWords, idx: Int, isPrimary: Boolean,
         modifier = Modifier
             .fillMaxHeight(0.66f)
             .align(CenterVertically)
-            .background(color = LocalKeyboardScheme.current.outline)
+            .background(color = LocalKeyboardScheme.current.outline.copy(alpha = 0.32f))
             .width(1.dp)
     )
 }
@@ -801,7 +801,7 @@ fun RowScope.PinnedActionItems(onSelect: (Action) -> Unit, onLongSelect: (Action
 fun ActionSep(isExtra: Boolean = false) {
     if(isExtra && (LocalInspectionMode.current || LocalThemeProvider.current.keyBorders)) return
 
-    val sepCol = LocalKeyboardScheme.current.keyboardContainer
+    val sepCol = LocalKeyboardScheme.current.keyboardContainer.copy(alpha = 0.32f)
 
     Box(modifier = Modifier
         .fillMaxWidth()
@@ -829,37 +829,12 @@ fun ActionBar(
     val view = LocalView.current
     val context = LocalContext.current
 
-    val oldActionBar = useDataStore(OldStyleActionsBar)
-
-    val useDoubleHeight = isActionsExpanded && oldActionBar.value == false
-
     Column(Modifier
-        .height(
-            ActionBarHeight * (if (useDoubleHeight) 2 else 1).let {
-                if(needToUseExpandableSuggestionUi) {
-                    it - 1
-                } else {
-                    it
-                }
-            }
-        )
+        .height(if (needToUseExpandableSuggestionUi) 0.dp else ActionBarHeight)
         .semantics {
             testTag = "ActionBar"
             testTagsAsResourceId = true
         }) {
-        if(isActionsExpanded && !oldActionBar.value) {
-            ActionSep()
-
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1.0f),
-                color = LocalKeyboardScheme.current.keyboardSurfaceDim//actionBarColor()
-            ) {
-                ActionItems(onActionActivated, onActionAltActivated)
-            }
-        }
-
         if(needToUseExpandableSuggestionUi) return@Column
         ActionSep()
 
@@ -869,64 +844,32 @@ fun ActionBar(
                 .weight(1.0f), color = actionBarColor()
         ) {
             Row(Modifier.safeKeyboardPadding()) {
-                ExpandActionsButton(isActionsExpanded) {
-                    toggleActionsExpanded()
-
-                    keyboardManagerForAction?.performHapticAndAudioFeedback(
-                        Constants.CODE_TAB,
-                        view
+                if (importantNotice != null) {
+                    ImportantNoticeView(importantNotice)
+                } else if (loading) {
+                    Spacer(Modifier.weight(1.0f))
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(32.dp).align(CenterVertically),
+                        color = MaterialTheme.colorScheme.primary
                     )
-                }
-
-                if(oldActionBar.value && isActionsExpanded) {
-                    Box(modifier = Modifier
-                        .weight(1.0f)
-                        .fillMaxHeight()) {
-                        ActionItems(onActionActivated, onActionAltActivated)
-                    }
+                    Spacer(Modifier.weight(1.0f))
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && inlineSuggestions.isNotEmpty()) {
+                    InlineSuggestions(inlineSuggestions)
+                } else if (quickClipState != null) {
+                    QuickClipView(quickClipState, onQuickClipDismiss)
+                } else if (words != null) {
+                    SuggestionItems(
+                        words,
+                        onClick = {
+                            suggestionStripListener.pickSuggestionManually(words.getInfo(it))
+                            keyboardManagerForAction?.performHapticAndAudioFeedback(Constants.CODE_TAB, view)
+                        },
+                        onLongClick = { suggestionStripListener.requestForgetWord(words.getInfo(it)) }
+                    )
                 } else {
-                    if (importantNotice != null) {
-                        ImportantNoticeView(importantNotice)
-                    } else {
-                        if(loading) {
-                            Spacer(Modifier.weight(1.0f))
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(32.dp).align(CenterVertically),
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(Modifier.weight(1.0f))
-                        } else if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                            && inlineSuggestions.isNotEmpty()
-                        ) {
-                            InlineSuggestions(inlineSuggestions)
-                        } else if(quickClipState != null) {
-                            QuickClipView(quickClipState, onQuickClipDismiss)
-                        } else if (words != null) {
-                            SuggestionItems(
-                                words,
-                                onClick = {
-                                    suggestionStripListener.pickSuggestionManually(
-                                        words.getInfo(it)
-                                    )
-                                    keyboardManagerForAction?.performHapticAndAudioFeedback(
-                                        Constants.CODE_TAB,
-                                        view
-                                    )
-                                },
-                                onLongClick = {
-                                    suggestionStripListener.requestForgetWord(
-                                        words.getInfo(it)
-                                    )
-                                })
-                        } else {
-                            Spacer(modifier = Modifier.weight(1.0f))
-                        }
-
-                        if(inlineSuggestions.isEmpty()) {
-                            PinnedActionItems(onActionActivated, onActionAltActivated)
-                        }
-                    }
+                    Spacer(modifier = Modifier.weight(1.0f))
                 }
+
             }
         }
 
